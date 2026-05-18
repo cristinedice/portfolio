@@ -31,7 +31,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── NOISE TEXTURE ── */
 body::before {
   content: '';
   position: fixed;
@@ -71,6 +70,7 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(28,25,23,.08); }
   display: flex;
   gap: 36px;
   list-style: none;
+  align-items: center;
 }
 .nav-links a {
   font-size: 13px;
@@ -151,10 +151,7 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(28,25,23,.08); }
   margin-bottom: 8px;
   animation: fadeUp .8s .1s ease both;
 }
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent);
-}
+.hero h1 em { font-style: italic; color: var(--accent); }
 
 .hero-role {
   font-family: 'DM Mono', monospace;
@@ -209,7 +206,14 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(28,25,23,.08); }
 }
 .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-/* Hero right — visual */
+.btn-resume {
+  background: rgba(194,120,60,.1);
+  color: var(--accent);
+  border: 1.5px solid rgba(194,120,60,.3);
+}
+.btn-resume:hover { background: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(194,120,60,.25); }
+
+/* Hero right */
 .hero-right {
   position: relative;
   z-index: 1;
@@ -301,9 +305,7 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(28,25,23,.08); }
 }
 
 /* ── SECTIONS ── */
-section {
-  padding: 100px 48px;
-}
+section { padding: 100px 48px; }
 .section-label {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
@@ -366,63 +368,162 @@ section {
 .highlight-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
 .highlight-desc  { font-size: 12px; color: var(--soft); line-height: 1.5; }
 
+/* ── EDUCATION ── */
+.education-section { background: var(--cream); }
+.education-timeline {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+.education-timeline::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+.edu-item {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding-bottom: 36px;
+  position: relative;
+}
+.edu-dot {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--dark);
+  border: 3px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 16px rgba(194,120,60,.2);
+}
+.edu-body {
+  background: var(--warm);
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  flex: 1;
+  transition: transform .2s, box-shadow .2s;
+}
+.edu-body:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+.edu-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.edu-school {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+.edu-course {
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+.edu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(194,120,60,.1);
+  border: 1px solid rgba(194,120,60,.2);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
 /* ── SKILLS ── */
-.skills-grid {
+.skills-section { background: var(--warm); }
+.skills-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
   max-width: 1100px;
 }
-.skill-card {
+.skill-col {
   background: var(--dark);
   border-radius: 24px;
-  padding: 32px;
+  padding: 28px;
   color: var(--cream);
   transition: transform .2s, box-shadow .2s;
   position: relative;
   overflow: hidden;
 }
-.skill-card::before {
+.skill-col::before {
   content: '';
   position: absolute;
-  width: 150px; height: 150px;
+  width: 120px; height: 120px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(194,120,60,.12), transparent);
-  bottom: -40px; right: -40px;
+  bottom: -30px; right: -30px;
 }
-.skill-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(28,25,23,.25); }
-.skill-card-icon { font-size: 28px; margin-bottom: 16px; }
-.skill-card-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px; }
-.skill-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.skill-list li {
-  font-size: 13px;
-  color: rgba(255,255,255,.55);
+.skill-col:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(28,25,23,.25); }
+.skill-col-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.skill-col-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(194,120,60,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.skill-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .3px;
+}
+.skill-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
   font-family: 'DM Mono', monospace;
 }
-.skill-list li::before {
-  content: '→';
-  color: var(--accent);
-  font-size: 12px;
+.skill-item-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
 /* ── PROJECTS ── */
-.projects-section { background: var(--warm); }
+.projects-section { background: var(--cream); }
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 24px;
   max-width: 1100px;
 }
 .project-card {
-  background: var(--cream);
+  background: var(--warm);
   border-radius: 24px;
   border: 1px solid var(--line);
   overflow: hidden;
@@ -440,6 +541,137 @@ section {
   position: relative;
   overflow: hidden;
 }
+
+/* NAV Reports preview */
+.project-preview {
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+  background: #f0faf5;
+}
+.project-preview-inner {
+  transform: scale(0.45) translateX(-60px) translateY(-60px);
+  transform-origin: top left;
+  width: 222%;
+  height: 222%;
+  pointer-events: none;
+}
+.preview-nav {
+  width: 100%;
+  height: 100%;
+  background: #f0faf5;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+}
+.preview-sidebar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 180px;
+  background: #2e7d52;
+  padding: 20px 16px;
+  color: white;
+}
+.preview-sidebar-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.preview-sidebar-sub {
+  font-size: 9px;
+  color: rgba(255,255,255,.6);
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+.preview-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: rgba(255,255,255,.8);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.preview-menu-item.active {
+  background: rgba(255,255,255,.15);
+  color: white;
+}
+.preview-content {
+  margin-left: 180px;
+  padding: 20px;
+}
+.preview-header-bar {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.preview-title { font-size: 18px; font-weight: 700; color: #1a5c38; }
+.preview-btn {
+  background: #2e7d52;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.preview-table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.preview-table-head {
+  background: #f8fdf9;
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr 1fr;
+  padding: 8px 16px;
+  font-size: 9px;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid #eee;
+}
+.preview-table-row {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr 1fr 1fr;
+  padding: 8px 16px;
+  font-size: 10px;
+  border-bottom: 1px solid #f5f5f5;
+  align-items: center;
+  color: #444;
+}
+.preview-badge {
+  background: #e8f5ee;
+  color: #2e7d52;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 600;
+  display: inline-block;
+}
+.preview-view-btn {
+  background: #e8f5ee;
+  color: #2e7d52;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.preview-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(to top, #f0faf5, transparent);
+}
+
 .project-body { padding: 24px; }
 .project-tags {
   display: flex;
@@ -555,7 +787,6 @@ footer {
 }
 footer span { color: var(--accent); }
 
-/* ── DIVIDER ── */
 .divider-line {
   width: 100%;
   height: 1px;
@@ -563,7 +794,6 @@ footer span { color: var(--accent); }
   max-width: 1100px;
 }
 
-/* ── ANIMATIONS ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -591,6 +821,8 @@ footer span { color: var(--accent); }
   .hero-btns { flex-direction: column; }
   .btn { justify-content: center; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
+  .skills-columns { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -601,6 +833,7 @@ footer span { color: var(--accent); }
   <div class="nav-logo">Cristine <span>Dice</span></div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact" class="nav-cta">Say Hello</a></li>
@@ -620,6 +853,7 @@ footer span { color: var(--accent); }
     </p>
     <div class="hero-btns">
       <a href="#projects" class="btn btn-dark"><i class="fa-solid fa-briefcase"></i> View Projects</a>
+      <a href="#" class="btn btn-resume" id="resumeBtn"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
       <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
     </div>
   </div>
@@ -635,7 +869,7 @@ footer span { color: var(--accent); }
           <div class="stat-lbl">Year Experience</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">5+</div>
+          <div class="stat-num">6+</div>
           <div class="stat-lbl">Projects Built</div>
         </div>
         <div class="stat-item">
@@ -714,55 +948,85 @@ footer span { color: var(--accent); }
   </div>
 </section>
 
+<!-- EDUCATION -->
+<section class="education-section reveal" id="education">
+  <div class="section-label">// where I studied</div>
+  <div class="section-title">My <em>Education</em></div>
+  <div class="education-timeline">
+    <div class="edu-item">
+      <div class="edu-dot">🎓</div>
+      <div class="edu-body">
+        <div class="edu-year">2017 · GRADUATE</div>
+        <div class="edu-school">ICCT Colleges</div>
+        <div class="edu-course">Institute of Creative Computer Technology · Bachelor of Science in Computer Engineering</div>
+        <span class="edu-badge"><i class="fa-solid fa-check" style="font-size:9px"></i> BSCOE Graduate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SKILLS -->
-<section class="reveal" id="skills">
+<section class="skills-section reveal" id="skills">
   <div class="section-label">// what I know</div>
   <div class="section-title">My <em>Skills</em></div>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-card-icon">⚙️</div>
-      <div class="skill-card-title">Backend Development</div>
-      <ul class="skill-list">
-        <li>ASP.NET MVC (C#)</li>
-        <li>SQL Server</li>
-        <li>REST APIs</li>
-        <li>Entity Framework</li>
-        <li>AJAX</li>
-      </ul>
+  <div class="skills-columns">
+
+    <div class="skill-col">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">⚙️</div>
+        <div class="skill-col-title">Backend Development</div>
+      </div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-item-dot"></span>ASP.NET MVC (C#)</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>SQL Server</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>REST APIs</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Entity Framework</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>AJAX</div>
+      </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-card-icon">🎨</div>
-      <div class="skill-card-title">Frontend & Design</div>
-      <ul class="skill-list">
-        <li>HTML5 / CSS3</li>
-        <li>JavaScript</li>
-        <li>Responsive Design</li>
-        <li>UI/UX Design</li>
-        <li>Figma / Canva</li>
-      </ul>
+
+    <div class="skill-col">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">🎨</div>
+        <div class="skill-col-title">Frontend & Design</div>
+      </div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-item-dot"></span>HTML5 / CSS3</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>JavaScript</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Responsive Design</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>UI/UX Design</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Figma / Canva</div>
+      </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-card-icon">🛠️</div>
-      <div class="skill-card-title">Tools & Workflow</div>
-      <ul class="skill-list">
-        <li>Visual Studio 2022</li>
-        <li>Git & GitHub</li>
-        <li>GitHub Pages</li>
-        <li>VS Code</li>
-        <li>SQL Management Studio</li>
-      </ul>
+
+    <div class="skill-col">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">🛠️</div>
+        <div class="skill-col-title">Tools & Workflow</div>
+      </div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-item-dot"></span>Visual Studio 2022</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Git & GitHub</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>GitHub Pages</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>VS Code</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>SQL Management Studio</div>
+      </div>
     </div>
-    <div class="skill-card">
-      <div class="skill-card-icon">💡</div>
-      <div class="skill-card-title">Soft Skills</div>
-      <ul class="skill-list">
-        <li>Documentation</li>
-        <li>Problem Solving</li>
-        <li>Attention to Detail</li>
-        <li>Team Collaboration</li>
-        <li>Fast Learner</li>
-      </ul>
+
+    <div class="skill-col">
+      <div class="skill-col-header">
+        <div class="skill-col-icon">💡</div>
+        <div class="skill-col-title">Soft Skills</div>
+      </div>
+      <div class="skill-items">
+        <div class="skill-item"><span class="skill-item-dot"></span>Documentation</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Problem Solving</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Attention to Detail</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Team Collaboration</div>
+        <div class="skill-item"><span class="skill-item-dot"></span>Fast Learner</div>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -772,36 +1036,201 @@ footer span { color: var(--accent); }
   <div class="section-title">My <em>Projects</em></div>
   <div class="projects-grid">
 
+    <!-- Customer Aging — accurate green UI preview -->
     <div class="project-card">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1c2a3a,#2d4a6b)">📊</div>
+      <div class="project-preview" style="background:#edf7f2;">
+        <div class="project-preview-inner">
+          <div style="position:relative;min-height:300px;display:flex;font-family:'Outfit',sans-serif;">
+            <!-- Sidebar -->
+            <div style="width:170px;background:#1fa558;padding:18px 14px;color:white;flex-shrink:0;">
+              <div style="font-size:17px;font-weight:800;letter-spacing:1px;">NAV</div>
+              <div style="font-size:8px;color:rgba(255,255,255,.6);letter-spacing:1px;margin-bottom:4px;">REPORTS SYSTEM</div>
+              <div style="font-size:7px;color:#ffe066;letter-spacing:1px;margin-bottom:16px;">ROLE: ADMINISTRATOR</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.9);margin-bottom:3px;background:rgba(255,255,255,.15);">🏠 Home</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.7);margin-bottom:3px;">🧾 Tax</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.7);margin-bottom:3px;">📊 Sales</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.7);margin-bottom:3px;">👤 Admin</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.7);">⚙️ Settings</div>
+            </div>
+            <!-- Main content -->
+            <div style="flex:1;padding:14px;background:#edf7f2;">
+              <!-- Hero banner -->
+              <div style="background:linear-gradient(135deg,#3a8f62,#2e7d52);border-radius:10px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:28px;height:28px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;">🕐</div>
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:white;">Customer Aging</div>
+                    <div style="font-size:8px;color:rgba(255,255,255,.6);">Track outstanding balances by aging period</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="background:rgba(255,255,255,.15);border-radius:16px;padding:4px 10px;font-size:9px;color:white;border:1px solid rgba(255,255,255,.2);">TFCI ▾</div>
+                  <div style="background:#1a5c38;border-radius:16px;padding:5px 12px;font-size:9px;color:white;font-weight:700;">🔍 View</div>
+                </div>
+              </div>
+              <!-- Stats row -->
+              <div style="display:flex;gap:8px;margin-bottom:8px;">
+                <div style="background:white;border-radius:8px;padding:8px 12px;flex:1;display:flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+                  <span style="font-size:14px;">👥</span>
+                  <div><div style="font-size:13px;font-weight:700;color:#1a5c38;">704</div><div style="font-size:7px;color:#999;">TOTAL CUSTOMERS</div></div>
+                </div>
+                <div style="background:white;border-radius:8px;padding:8px 12px;flex:1;display:flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+                  <span style="font-size:14px;">▼</span>
+                  <div><div style="font-size:13px;font-weight:700;color:#1a5c38;">704</div><div style="font-size:7px;color:#999;">SHOWING</div></div>
+                </div>
+              </div>
+              <!-- Table -->
+              <div style="background:white;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #f0f0f0;">
+                  <div style="font-size:9px;font-weight:700;color:#1a5c38;display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:#1fa558;border-radius:50%;display:inline-block;"></span> Customer List</div>
+                  <div style="background:#f5f5f5;border-radius:10px;padding:3px 8px;font-size:7px;color:#999;">Search...</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1.2fr 1.8fr 1fr 1fr;padding:5px 12px;background:#f9fdf9;font-size:7px;color:#aaa;font-weight:700;text-transform:uppercase;gap:4px;">
+                  <span>No</span><span>Name</span><span>Posting Group</span><span>Action</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1.2fr 1.8fr 1fr 1fr;padding:6px 12px;border-bottom:1px solid #f5f5f5;font-size:8px;gap:4px;align-items:center;">
+                  <span style="color:#aaa;">C_AAFF_0001</span><span style="font-weight:600;color:#333;">ALTUS COMM.</span>
+                  <span style="background:#e3f5eb;color:#1a5c38;border-radius:8px;padding:2px 6px;font-size:7px;font-weight:700;">C_AAFF</span>
+                  <span style="background:#e3f5eb;color:#1a5c38;border-radius:6px;padding:2px 6px;font-size:7px;font-weight:600;">View Aging</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1.2fr 1.8fr 1fr 1fr;padding:6px 12px;border-bottom:1px solid #f5f5f5;font-size:8px;gap:4px;align-items:center;">
+                  <span style="color:#aaa;">C_AAFF_0002</span><span style="font-weight:600;color:#333;">BARISTA COFFEE</span>
+                  <span style="background:#e3f5eb;color:#1a5c38;border-radius:8px;padding:2px 6px;font-size:7px;font-weight:700;">C_AAFF</span>
+                  <span style="background:#e3f5eb;color:#1a5c38;border-radius:6px;padding:2px 6px;font-size:7px;font-weight:600;">View Aging</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1.2fr 1.8fr 1fr 1fr;padding:6px 12px;font-size:8px;gap:4px;align-items:center;">
+                  <span style="color:#aaa;">C_AAFF_0003</span><span style="font-weight:600;color:#333;">CAFE FLEUR</span>
+                  <span style="background:#e3f5eb;color:#1a5c38;border-radius:8px;padding:2px 6px;font-size:7px;font-weight:700;">C_AAFF</span>
+                  <span style="background:#e3f5eb;color:#1a5c38;border-radius:6px;padding:2px 6px;font-size:7px;font-weight:600;">View Aging</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-overlay" style="background:linear-gradient(to top,#edf7f2,transparent);"></div>
+      </div>
       <div class="project-body">
         <div class="project-tags">
           <span class="project-tag">ASP.NET MVC</span>
           <span class="project-tag">C#</span>
           <span class="project-tag">SQL</span>
+          <span class="project-tag">AJAX</span>
         </div>
         <div class="project-title">NAV Reports System</div>
-        <div class="project-desc">Internal reports system with Customer Aging, VAT Exempt, and financial report modules. Features role-based access and dynamic data loading.</div>
+        <div class="project-desc">Internal reports system with Customer Aging, VAT Exempt, and financial report modules. Features role-based access, company filtering, and dynamic data loading.</div>
         <a href="#" class="project-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
 
+    <!-- VAT Exempt Report -->
     <div class="project-card">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1a2e1a,#2d5a2d)">📋</div>
+      <div class="project-preview" style="background:#edf7f2;">
+        <div class="project-preview-inner">
+          <div style="position:relative;min-height:300px;display:flex;font-family:'Outfit',sans-serif;">
+            <div style="width:170px;background:#1fa558;padding:18px 14px;color:white;flex-shrink:0;">
+              <div style="font-size:17px;font-weight:800;letter-spacing:1px;">NAV</div>
+              <div style="font-size:8px;color:rgba(255,255,255,.6);letter-spacing:1px;margin-bottom:4px;">REPORTS SYSTEM</div>
+              <div style="font-size:7px;color:#ffe066;letter-spacing:1px;margin-bottom:16px;">ROLE: ADMINISTRATOR</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.7);margin-bottom:3px;">🏠 Home</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.9);margin-bottom:3px;background:rgba(255,255,255,.15);">🧾 Tax</div>
+              <div style="display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.7);margin-bottom:3px;">📊 Sales</div>
+            </div>
+            <div style="flex:1;padding:16px;background:#edf7f2;">
+              <div style="font-size:15px;font-weight:800;color:#1a5c38;margin-bottom:12px;display:flex;align-items:center;gap:6px;">📋 VAT Exempt Report</div>
+              <div style="background:white;border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+                <div style="font-size:8px;font-weight:700;color:#1fa558;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:4px;">▼ FILTER CRITERIA</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+                  <div>
+                    <div style="font-size:7px;color:#aaa;letter-spacing:.5px;margin-bottom:4px;font-weight:600;">COMPANY CODE</div>
+                    <div style="border:1px solid #ddd;border-radius:6px;padding:5px 8px;font-size:9px;color:#777;">Select Company ▾</div>
+                  </div>
+                  <div>
+                    <div style="font-size:7px;color:#aaa;letter-spacing:.5px;margin-bottom:4px;font-weight:600;">START DATE</div>
+                    <div style="border:2px solid #1fa558;border-radius:6px;padding:5px 8px;font-size:9px;color:#bbb;">mm/dd/yyyy</div>
+                  </div>
+                  <div>
+                    <div style="font-size:7px;color:#aaa;letter-spacing:.5px;margin-bottom:4px;font-weight:600;">END DATE</div>
+                    <div style="border:1px solid #ddd;border-radius:6px;padding:5px 8px;font-size:9px;color:#bbb;">mm/dd/yyyy</div>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="display:inline-flex;align-items:center;gap:4px;background:#1a5c38;color:white;padding:6px 14px;border-radius:16px;font-size:9px;font-weight:700;">🔍 SEARCH</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-overlay" style="background:linear-gradient(to top,#edf7f2,transparent);"></div>
+      </div>
       <div class="project-body">
         <div class="project-tags">
           <span class="project-tag">ASP.NET MVC</span>
           <span class="project-tag">AJAX</span>
-          <span class="project-tag">UI Design</span>
+          <span class="project-tag">SQL</span>
         </div>
-        <div class="project-title">Customer Aging Report</div>
-        <div class="project-desc">Detailed aging report module showing outstanding balances by period. Includes PDF export, modal detail view, and company filtering.</div>
+        <div class="project-title">VAT Exempt Report Module</div>
+        <div class="project-desc">Tax report module with date range filtering, company code selection, and dynamic data loading. Part of the NAV Reports System.</div>
         <a href="#" class="project-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
 
+    <!-- Aria's Cafe — with live content preview -->
     <div class="project-card">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#2e1a2e,#5a2d5a)">☕</div>
+      <div class="project-preview" style="background:#1a0a00;overflow:hidden;">
+        <div class="project-preview-inner">
+          <div style="font-family:'Outfit',sans-serif;background:linear-gradient(160deg,#1a0a00 0%,#2d1200 50%,#1a0a00 100%);min-height:300px;padding:20px 24px;position:relative;overflow:hidden;">
+            <!-- decorative circles -->
+            <div style="position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(194,100,20,.2),transparent);top:-20px;right:-20px;"></div>
+            <div style="position:absolute;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(194,100,20,.15),transparent);bottom:20px;left:-10px;"></div>
+            <!-- nav -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <div style="font-size:14px;font-weight:800;color:#fff;letter-spacing:.5px;">Aria's <em style="font-style:italic;color:#c8783c;">Cafe</em></div>
+              <div style="display:flex;gap:10px;">
+                <span style="font-size:8px;color:rgba(255,255,255,.5);">Bestsellers</span>
+                <span style="font-size:8px;color:rgba(255,255,255,.5);">Menu</span>
+                <span style="font-size:8px;color:rgba(255,255,255,.5);">About</span>
+              </div>
+            </div>
+            <!-- hero text -->
+            <div style="margin-bottom:4px;font-size:7px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;">Open daily · 3PM – 12MN</div>
+            <div style="font-size:22px;font-weight:800;color:white;line-height:1.1;margin-bottom:6px;">Aria's <em style="font-style:italic;color:#c8783c;">Cafe</em></div>
+            <div style="font-size:9px;color:rgba(255,255,255,.5);margin-bottom:16px;">Handcrafted drinks & sweet treats</div>
+            <div style="display:flex;gap:8px;margin-bottom:16px;">
+              <div style="background:#c8783c;color:white;padding:6px 12px;border-radius:16px;font-size:8px;font-weight:700;">Our Menu</div>
+              <div style="border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 12px;border-radius:16px;font-size:8px;">Our Story</div>
+            </div>
+            <!-- bestsellers -->
+            <div style="font-size:8px;color:rgba(255,255,255,.4);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;">Fan favorites · Bestsellers ♡</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+              <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center;">
+                <div style="font-size:18px;margin-bottom:3px;">☕</div>
+                <div style="font-size:7px;color:white;font-weight:600;">Spanish Latte</div>
+                <div style="font-size:7px;color:#c8783c;">from ₱80</div>
+                <div style="font-size:6px;color:rgba(255,255,255,.3);margin-top:2px;">⭐ Top Pick</div>
+              </div>
+              <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center;">
+                <div style="font-size:18px;margin-bottom:3px;">🍪</div>
+                <div style="font-size:7px;color:white;font-weight:600;">Biscoff Latte</div>
+                <div style="font-size:7px;color:#c8783c;">from ₱145</div>
+                <div style="font-size:6px;color:rgba(255,255,255,.3);margin-top:2px;">🔥 Trending</div>
+              </div>
+              <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center;">
+                <div style="font-size:18px;margin-bottom:3px;">🍓</div>
+                <div style="font-size:7px;color:white;font-weight:600;">Strawberry Milk</div>
+                <div style="font-size:7px;color:#c8783c;">from ₱75</div>
+                <div style="font-size:6px;color:rgba(255,255,255,.3);margin-top:2px;">💕 Fave</div>
+              </div>
+              <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center;">
+                <div style="font-size:18px;margin-bottom:3px;">🧇</div>
+                <div style="font-size:7px;color:white;font-weight:600;">Waffles</div>
+                <div style="font-size:7px;color:#c8783c;">from ₱45</div>
+                <div style="font-size:6px;color:rgba(255,255,255,.3);margin-top:2px;">🥰 Yummy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-overlay" style="background:linear-gradient(to top,#1a0a00,transparent);"></div>
+      </div>
       <div class="project-body">
         <div class="project-tags">
           <span class="project-tag">HTML/CSS</span>
@@ -814,17 +1243,18 @@ footer span { color: var(--accent); }
       </div>
     </div>
 
+    <!-- This Portfolio -->
     <div class="project-card">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#2e2a1a,#5a4f2d)">🏠</div>
+      <div class="project-thumb" style="background:linear-gradient(135deg,#1c1917,#3c2a1a)">🌐</div>
       <div class="project-body">
         <div class="project-tags">
-          <span class="project-tag">UI Design</span>
-          <span class="project-tag">Canva</span>
-          <span class="project-tag">Social Media</span>
+          <span class="project-tag">HTML/CSS</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">GitHub Pages</span>
         </div>
-        <div class="project-title">Real Estate UI Design</div>
-        <div class="project-desc">Social media and marketing design samples for real estate listings. Clean, modern layouts with strong visual hierarchy.</div>
-        <a href="#" class="project-link">View Design <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="project-title">Personal Portfolio Website</div>
+        <div class="project-desc">This portfolio! Designed and built from scratch with smooth animations, responsive layout, and a warm editorial aesthetic.</div>
+        <a href="#" class="project-link">You're Here <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
 
@@ -873,6 +1303,13 @@ const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
 reveals.forEach(r => obs.observe(r));
+
+// Resume button — replace href with your actual CV file link
+document.getElementById('resumeBtn').addEventListener('click', function(e) {
+  // e.preventDefault(); // Remove comment when you have actual CV link
+  // window.open('YOUR_CV_LINK_HERE', '_blank');
+  alert('Please update the CV link in the code! Look for resumeBtn in the script.');
+});
 </script>
 </body>
 </html>
